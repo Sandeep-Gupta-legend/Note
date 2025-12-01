@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main">
+        <h1>Note App</h1>
+        <button id="btn">Add Note</button>
+        <br>
+        <div id="allnote">
+            <!-- <div class="singlenote">
+                <div>
+                    <button class="editbtn">Edit</button>
+                    <button class="removebtn">Remove</button>
+                </div>
+                <div>
+                    <div class="note hidden" id="div"></div>
+                    <textarea name="" id="textA"  class="note"></textarea> 
+                </div>
+                <div class="date">12/5/2025</div>
+
+            </div> -->
+        </div>
+        
+       
+    </div>
+
+    <script type="text/javascript">
+        let data=JSON.parse(localStorage.getItem('notes'))||[]
+
+        function displaynote(){
+            data.map((singlenote)=>{
+                if(singlenote){
+                 addnote(singlenote)   
+                }
+                
+            })
+        }
+        displaynote();
+        // let textA=document.getElementById('textA')
+        // let div=document.getElementById('div')
+        document.getElementById('btn').addEventListener('click',()=>{
+            addnote();
+            // console.log(textA.value)
+            // textA.classList.toggle('hidden')
+            // div.classList.toggle('hidden')
+            
+        });
+
+        function addnote(note=''){
+            let divele=document.createElement('div')
+            divele.setAttribute('class','singlenote')
+            let date=new Date().toLocaleString()
+            divele.innerHTML=` 
+             
+                <div>
+                    <button class="editbtn"><span class='edit'>Edit</span><span class='save hidden'>Save</span></button>
+                    <button class="removebtn">Remove</button>
+                </div>
+                <div>
+                    <div class="note ${note?'':'hidden'}" id="div"></div>
+                    <textarea name=""   class="note ${note?'hidden':''}" id="textA"></textarea> 
+                </div>
+                <div class="date">${date}</div>
+
+           `;
+           let editbtn=divele.querySelector('.editbtn');
+           let textA=divele.querySelector('#textA')
+           let div=divele.querySelector('#div')
+           let removebtn=divele.querySelector('.removebtn')
+            let edit=divele.querySelector('.edit')
+             let save=divele.querySelector('.save')
+
+           div.innerHTML=note
+           textA.innerHTML=note
+
+           editbtn.addEventListener('click',()=>{
+            div.innerHTML=textA.value
+            textA.classList.toggle('hidden')
+            div.classList.toggle('hidden')
+             edit.classList.toggle('hidden')
+              save.classList.toggle('hidden')
+           })
+
+           removebtn.addEventListener('click',(e)=>{
+            divele.remove();
+            updatestorage();
+
+           })
+           textA.addEventListener('input',(e)=>{
+            updatestorage();
+          
+           })
+           document.getElementById('allnote').append(divele)
+
+
+        }
+
+        function updatestorage(){
+            let textArea=document.querySelectorAll('textarea');
+            data=[];
+            textArea.forEach(e =>{
+                if(e){
+                 data.push(e.value)   
+                }
+                
+
+            })
+            localStorage.setItem('notes',JSON.stringify(data))
+
+        }
+
+    </script>
+</body>
+</html>

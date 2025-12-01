@@ -1,0 +1,77 @@
+.note{
+    width: 300px;
+    height: 300px;
+    background:rgb(231, 162, 32);
+    font-size: 2em;
+    overflow-wrap: break-word;
+    overflow-y: scroll;
+    outline: none;
+    border: none;
+    padding: 10px;
+}
+
+.hidden{
+    display: none;
+}
+
+.note::-webkit-scrollbar{
+    display: none;
+}
+#allnote{
+    display: flex;
+    border-radius: 20px;
+     justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+
+}
+
+.singlenote{
+    background-color: rgb(104, 177, 216);
+    border-radius: 10px;
+}
+h1{
+    font-size: 3em;
+}
+.editbtn,.removebtn,#btn{
+    border: none;
+    padding: 10px;
+    font-size: 1em;
+    margin: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.date{
+    font-size: 1em;
+    padding: 4px;
+    margin: 5px;
+}
+
+#textA{
+    background-color: aqua;
+}
+
+body{
+    width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+   overflow-x: hidden;
+   background-color:rgb(181, 211, 135);
+}
+
+.main{
+    margin: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
